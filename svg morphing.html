@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <title>Animated Progress Bar</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color:black;
+        }
+
+        .progress-container {
+            width: 250px;
+            background-color: #eee;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 0 15px rgb(237, 10, 199);
+        }
+
+        .progress-bar {
+            height: 20px;
+            background-color: #f80ba9;
+            width: 0;
+            transition: width 0.5s ease-in-out;
+        }
+
+        .buttons-container {
+            margin-top: 20px;
+        }
+
+        button {
+            margin: 5px;
+            padding: 2px 3px;
+            font-size: 14px;
+            cursor: pointer;
+            box-shadow: 0 0 15px rgb(237, 10, 199);
+        }
+    </style>
+</head>
+<body>
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+
+    <div class="buttons-container">
+        <button onclick="fillProgressBar(25)">25%</button>
+        <button onclick="fillProgressBar(50)">50%</button>
+        <button onclick="fillProgressBar(75)">75%</button>
+        <button onclick="fillProgressBar(100)">100%</button>
+    </div>
+
+    <script>
+        function fillProgressBar(percentage) {
+            const progressBar = document.getElementById('progressBar');
+            progressBar.style.width = `${percentage}%`;
+        }
+    </script>
+</body>
+</html>

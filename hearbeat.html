@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Love</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #fce4ec;  
+        }
+
+        .love-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .heart {
+            width: 50px;
+            height: 50px;
+            background-color: red;
+            position: relative;
+             
+            margin: 0 10px;
+            animation: heartbeat 1s infinite;
+        }
+
+        .heart:before,
+        .heart:after {
+            content: '';
+            width: 50px;
+            height: 50px;
+            background-color: red;
+            border-radius: 50%;
+            position: absolute;
+        }
+
+        .heart:before {
+            top: -25px;
+            left: 0;
+        }
+
+        .heart:after {
+            top: 0;
+            left: -25px;
+        }
+
+        @keyframes heartbeat {
+            0%, 20%, 50%, 80%, 100% {
+                transform: scale(1);
+            }
+            40%, 60% {
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="love-container">
+        <div class="heart"></div>
+        <h1 style="color: red; font-size: 2em; margin: 0;">heartbeat  .</h1>
+        <div class="heart"></div>
+    </div>
+</body>
+</html>

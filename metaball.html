@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metaballs</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background-color: #000;
+        }
+
+        .metaball {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, #3498db 0%, #2c3e50 100%);
+            border-radius: 50%;
+            animation: pulse 3s ease-in-out infinite;
+            box-shadow: 0 0 15px rgb(245, 243, 243);
+        }
+
+        .metaball:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .metaball:nth-child(3) {
+            animation-delay: 1s;
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.2);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="metaball"></div>
+    <div class="metaball"></div>
+    <div class="metaball"></div>
+</body>
+</html>

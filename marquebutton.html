@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   
+    <style>
+        body{
+            background-color: black;
+        }
+       
+        button:hover .marquee-text {
+            animation: marquee 3s linear infinite;
+        }
+
+         
+        @keyframes marquee {
+            0%   { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+         
+        button {
+            margin-top: 150px;
+            margin-left: 450px;
+            padding: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            overflow: hidden;
+            white-space: nowrap;
+            width: 100px; 
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgb(245, 243, 243);
+        }
+
+         
+        .marquee-text {
+            display: inline-block;
+            font-weight: 400;
+            color:rgb(55, 11, 249)
+        }
+    </style>
+</head>
+<body>
+
+<button>
+    <span class="marquee-text">Subscribe and like</span>
+</button>
+
+</body>
+</html>

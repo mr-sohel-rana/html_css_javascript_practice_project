@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notepad</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: rgb(69, 66, 66);
+        }
+
+        #editor {
+            width: 90%;
+            height: 80vh;
+            border: 4px solid #1227de;
+            font-size: 16px;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+    <textarea id="editor"></textarea>
+
+    <script>
+        
+        const editor = document.getElementById('editor');
+
+        
+        const savedContent = localStorage.getItem('notepadContent');
+        if (savedContent) {
+            editor.value = savedContent;
+        }
+
+       
+        editor.addEventListener('input', function () {
+            localStorage.setItem('notepadContent', editor.value);
+        });
+    </script>
+</body>
+</html>

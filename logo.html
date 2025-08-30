@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+     
+    <style>
+        body {
+            background-color: black;
+            margin-top: 150px;
+            margin-left: 450px;
+            font-family: Arial, sans-serif;
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .slider-container {
+            width: 300px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: rotateSlider 10s infinite linear;
+        }
+
+        .slide {
+            width: 300px;
+            height: 200px;
+            position: absolute;
+            transform-style: preserve-3d;
+            transform-origin: center;
+            transition: transform 1s;
+            backface-visibility: hidden;
+           
+            opacity: 0;
+            border-radius: 15px;
+      box-shadow: 0 0 15px rgb(245, 243, 243);
+        }
+
+        .slide img {
+            width: 300px;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        @keyframes rotateSlider {
+            0%, 100% {
+                transform: rotateY(0deg);
+            }
+            20%, 40% {
+                transform: rotateY(-60deg);
+            }
+            60%, 80% {
+                transform: rotateY(-120deg);
+            }
+        }
+
+        .slide1 { animation: fadeIn 1s 0s forwards; }
+        .slide2 { animation: fadeIn 1s 2s forwards; }
+        .slide3 { animation: fadeIn 1s 3s forwards; }
+    </style>
+</head>
+<body>
+
+    <div class="slider-container">
+        <div class="slide slide1" id="slide1"><img src="pic1.jpg" alt="Image 1"></div>
+        <div class="slide slide2" id="slide2"><img src="pic2.jpeg" alt="Image 2"></div>
+        <div class="slide slide3" id="slide3"><img src="pic3.jpg" alt="Image 3"></div>
+        
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+
+        function fadeInSlides() {
+            slides.forEach((slide, index) => {
+                setTimeout(() => {
+                    slide.style.opacity = '1';
+                }, index * 500); 
+            });
+        }
+
+        fadeInSlides();
+    </script>
+
+</body>
+</html>

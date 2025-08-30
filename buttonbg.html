@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #222;
+    }
+
+    .door-button {
+      position: relative;
+      padding: 15px 30px;
+      font-size: 18px;
+      background-color: #f50ca7;
+      color: #fff;
+      border: none;
+      border-radius: 5px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background-color 0.3s;
+      
+    }
+
+    .door-button::before,
+    .door-button::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background-color: #f205d7;
+      transition: transform 0.3s;
+    }
+
+    .door-button::before {
+      left: 0;
+    }
+
+    .door-button::after {
+      right: 0;
+    }
+
+    .door-button:hover {
+      background-color: #2980b9;
+    }
+
+    .door-button:hover::before {
+      transform: translateX(-100%);
+    }
+
+    .door-button:hover::after {
+      transform: translateX(100%);
+    }
+  </style>
+</head>
+<body>
+  <button class="door-button">subscribe</button>
+</body>
+</html>

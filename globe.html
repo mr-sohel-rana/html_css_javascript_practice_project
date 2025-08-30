@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moving Earth</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .earth-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: rotateEarth 5s linear infinite;
+        }
+
+        @keyframes rotateEarth {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg);
+            }
+        }
+
+        .earth {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: url("earth.png") no-repeat center;
+            background-size: cover;
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="earth-container">
+        <div class="earth"></div>
+    </div>
+</body>
+</html>

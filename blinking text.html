@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #080505;
+      font-family: Arial, sans-serif;
+    }
+
+    .blinking-text {
+        padding:10px;
+      font-size: 36px;
+      font-weight: bold;
+      display: flex;
+      box-shadow: 0 0 15px rgb(245, 243, 243);
+    }
+
+    .blinking-letter {
+      animation: blink 1s infinite alternate;
+      
+    }
+
+     
+    
+  </style>
+</head>
+<body>
+  <div class="blinking-text" id="blinkingText">SUBSCIBE</div>
+
+  <script>
+    function startBlinking() {
+      var text = document.getElementById("blinkingText");
+      var letters = text.textContent.split("");
+      var coloredText = "";
+
+      for (var i = 0; i < letters.length; i++) {
+        coloredText += `<span class="blinking-letter">${letters[i]}</span>`;
+      }
+
+      text.innerHTML = coloredText;
+    }
+
+    setInterval(function() {
+      var blinkingLetters = document.querySelectorAll('.blinking-letter');
+      blinkingLetters.forEach(function(letter) {
+        letter.style.color = getRandomColor();
+      });
+    }, 1000);
+
+    function getRandomColor() {
+      var letters = '0123456789ABCDEF';
+      var color = '#';
+      for (var i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    // Call startBlinking to initialize the blinking text
+    startBlinking();
+  </script>
+</body>
+</html>

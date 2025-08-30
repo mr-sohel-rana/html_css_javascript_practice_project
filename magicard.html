@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #090606;
+      font-family: Arial, sans-serif;
+    }
+
+    .magic-card {
+      width: 200px;
+      height: 300px;
+      background-color: #000809;
+      border-radius: 10px;
+      box-shadow: 0 0 50px rgba(249, 62, 215, 0.5);
+      transition: box-shadow 0.4s, border 0.4s;
+      position: relative;
+      overflow: hidden;
+      border: 5px solid #f413bf;
+    }
+
+    .card-content {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div class="magic-card" onmouseover="startColorChange()" onmouseout="stopColorChange()">
+    <div class="card-content">
+      <h2>Magic Card</h2>
+      <p>Please Subcribe my channel<br>share and like</p>
+    </div>
+  </div>
+
+  <script>
+    var intervalId;
+
+    function startColorChange() {
+      intervalId = setInterval(changeColors, 100);
+    }
+
+    function stopColorChange() {
+      clearInterval(intervalId);
+    }
+
+    function changeColors() {
+      var card = document.querySelector('.magic-card');
+      card.style.boxShadow = `0 0 10px ${getRandomColor()}`;
+      card.style.borderColor = getRandomColor();
+    }
+
+    function getRandomColor() {
+      var letters = '0123456789ABCDEF';
+      var color = '#';
+      for (var i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+  </script>
+</body>
+</html>

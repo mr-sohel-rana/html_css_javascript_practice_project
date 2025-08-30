@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background-color: #080505;
+      font-family: Arial, sans-serif;
+    }
+
+    .multicolor-text {
+        padding: 5px;
+      font-size: 26px;
+      font-weight: bold;
+      display: inline-block;
+      box-shadow: 0 0 15px rgb(245, 243, 243);
+    }
+  </style>
+</head>
+<body>
+  <div class="multicolor-text" id="multicolorText">SUBCRIBE MY CHANNEL</div>
+
+  <script>
+    function updateColors() {
+      var text = document.getElementById("multicolorText");
+      var letters = text.textContent.split("");
+      var coloredText = "";
+
+      for (var i = 0; i < letters.length; i++) {
+        var randomColor = getRandomColor();
+        coloredText += `<span style="color:${randomColor}">${letters[i]}</span>`;
+      }
+
+      text.innerHTML = coloredText;
+    }
+
+    function getRandomColor() {
+      var letters = '0123456789ABCDEF';
+      var color = '#';
+      for (var i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+
+    // Call updateColors to initialize the colored text
+    updateColors();
+  </script>
+</body>
+</html>

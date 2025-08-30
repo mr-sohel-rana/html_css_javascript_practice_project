@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ 
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 800px;
+      background-color: #090404;
+    }
+
+    .cube-container {
+      width: 200px;
+      height: 200px;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.5s;
+    }
+
+    .cube {
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      transform-style: preserve-3d;
+      transform: translateZ(-100px);
+    }
+
+    .face {
+      width: 200px;
+      height: 200px;
+      position: absolute;
+      background-color: #3498db;
+      border: 2px solid #2980b9;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+       box-shadow: 0 0 15px rgb(245, 243, 243);
+    }
+
+    .face:nth-child(1) { transform: rotateY(0deg) translateZ(100px); }
+    .face:nth-child(2) { transform: rotateY(90deg) translateZ(100px); }
+    .face:nth-child(3) { transform: rotateY(180deg) translateZ(100px); }
+    .face:nth-child(4) { transform: rotateY(-90deg) translateZ(100px); }
+    .face:nth-child(5) { transform: rotateX(90deg) translateZ(100px); }
+    .face:nth-child(6) { transform: rotateX(-90deg) translateZ(100px); }
+
+    .cube-container.draggable {
+      cursor: grab;
+      
+      user-select: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="cube-container" id="cube" onmousedown="startDragging(event)" onmouseup="stopDragging()">
+    <div class="cube">
+      <div class="face">1</div>
+      <div class="face">2</div>
+      <div class="face">3</div>
+      <div class="face">4</div>
+      <div class="face">5</div>
+      <div class="face">6</div>
+    </div>
+  </div>
+
+  <script>
+    let isDragging = false;
+    let startX, startY, startRotateX = 0, startRotateY = 0;
+
+    function startDragging(e) {
+      isDragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      startRotateX = 0;
+      startRotateY = 0;
+
+      document.getElementById('cube').classList.add('draggable');
+      document.addEventListener('mousemove', handleMouseMove);
+    }
+
+    function stopDragging() {
+      isDragging = false;
+      document.getElementById('cube').classList.remove('draggable');
+      document.removeEventListener('mousemove', handleMouseMove);
+    }
+
+    function handleMouseMove(e) {
+      if (isDragging) {
+        const moveX = e.clientX - startX;
+        const moveY = e.clientY - startY;
+
+        const sensitivity = 0.2;
+        const rotateX = startRotateX + moveY * sensitivity;
+        const rotateY = startRotateY - moveX * sensitivity;
+
+        document.querySelector('.cube-container').style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+      }
+    }
+  </script>
+</body>
+</html>

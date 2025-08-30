@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.3s;
+    }
+
+    #colorChangeButton {
+      padding: 10px 20px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #3498db;
+      color: #fff;
+      border: 2px;
+      border-radius: 5px;
+      box-shadow: 0 0 3px rgb(8, 8, 8);
+      transition: background-color 0.3s;
+    }
+   
+  </style>
+</head>
+<body>
+  <button id="colorChangeButton" onclick="changeBodyBackgroundColor()">Click me!</button>
+
+  <script>
+    function changeBodyBackgroundColor() {
+      const body = document.body;
+      const randomColor = getRandomColor();
+      body.style.backgroundColor = randomColor;
+    }
+
+    function getRandomColor() {
+      const letters = '0123456789ABCDEF';
+      let color = '#';
+      for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+      }
+      return color;
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moving Car Icon</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .car-container {
+            position: relative;
+            width: 100%;
+            height: 100vh;
+            background-color: #87CEEB;  
+        }
+
+        .car-icon {
+            width: 300px;
+            height: 150px;
+            background: url("car.png") no-repeat center/contain;
+            position: absolute;
+            bottom: 20%;
+            left: 0;
+            animation: moveCar 4s linear infinite;
+        }
+
+        @keyframes moveCar {
+            0% {
+                left: 0;
+            }
+            100% {
+                left: calc(100% - 100px); 
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="car-container">
+        <div class="car-icon"></div>
+    </div>
+</body>
+</html>
